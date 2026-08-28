@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="theme-color" content="#ff6b81" />
+    <meta name="description" content="用每日任务和猪猪奖励，轻松记录你的健康减脂旅程。" />
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <link rel="apple-touch-icon" href="./icon-192.png" />
+    <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png" />
+    <link rel="stylesheet" href="./base.css" />
+    <link rel="stylesheet" href="./styles.css" />
+    <title>轻盈猪猪 · 减脂日记</title>
+  </head>
+  <body>
+    <main class="app-shell">
+      <header class="topbar">
+        <div class="brand"><span class="brand-mark">🐷</span><span>轻盈猪猪</span></div>
+        <div class="top-actions"><span class="coin-pill">🪙 <b id="coinValue">0</b></span><button class="icon-button" id="settingsButton" aria-label="目标设置">⚙️</button></div>
+      </header>
+
+      <section class="page active" id="homePage" data-page-panel="home">
+      <section class="hero-card">
+        <div class="date-row">
+          <button class="date-arrow" id="prevDate" aria-label="前一天">‹</button>
+          <div><p id="dateLabel">今天</p><span id="dayLabel"></span></div>
+          <button class="date-arrow" id="nextDate" aria-label="后一天">›</button>
+        </div>
+        <div class="hero-grid">
+          <div>
+            <p class="eyebrow">今日进度</p>
+            <div class="progress-number"><strong id="progressValue">0</strong><span>/ 3</span></div>
+            <div class="progress-track"><i id="progressBar"></i></div>
+            <p class="progress-hint" id="progressHint">记录一点点，离奖励更近一点。</p>
+            <div class="level-line"><span id="levelName">Lv.1 新手饲养员</span><i><b id="levelBar"></b></i><small id="levelXp">0 / 120 XP</small></div>
+          </div>
+          <div class="mini-mascot" aria-hidden="true">🐽<span>✨</span></div>
+        </div>
+      </section>
+
+      <section class="quick-stats" aria-label="本周数据">
+        <article><span>连续打卡</span><strong id="streakValue">0 <small>天</small></strong></article>
+        <article><span>已收集猪猪</span><strong id="pigCount">0 <small>只</small></strong></article>
+        <article><span>距离目标</span><strong id="goalDistance">-- <small>kg</small></strong></article>
+      </section>
+
+      <section class="weekly-card" id="weeklyCard"><div class="weekly-chest">🎁</div><div><p class="eyebrow">WEEKLY CHEST</p><h2>本周宝箱</h2><p id="weeklyText">本周完成 0 / 7 天</p><div class="week-dots" id="weekDots"></div></div><button id="weeklyChestButton" disabled>未解锁</button></section>
+
+      <section class="section-heading"><div><p class="eyebrow">TODAY'S QUEST</p><h1>今天的任务</h1></div><span class="quest-count" id="questCount">0 / 3</span></section>
+      <section class="quest-list" id="questList"></section>
+
+      <section class="reward-card" id="rewardCard">
+        <div class="reward-pig" id="rewardPig">🐷</div>
+        <div><p class="eyebrow">DAILY PIGGY</p><h2 id="rewardTitle">完成任务，领取今日猪猪</h2><p id="rewardText">集齐三项小目标，解锁一只专属小猪。</p></div>
+        <button class="claim-button" id="claimButton" disabled>领取</button>
+      </section>
+
+      </section>
+
+      <section class="page" data-page-panel="record">
+        <section class="page-intro"><p class="eyebrow">LOG YOUR DAY</p><h1>记录今天</h1><p id="recordDate">把每一个小选择记下来。</p></section>
+        <section class="meal-panel"><div class="panel-title"><span>🥗</span><div><strong>今日三餐</strong><small id="mealPanelText">0 / 3 已记录</small></div></div><div class="meal-slots" id="mealSlots"><button data-meal-type="早餐"><span>🌤️</span><strong>早餐</strong><small>待记录</small></button><button data-meal-type="午餐"><span>☀️</span><strong>午餐</strong><small>待记录</small></button><button data-meal-type="晚餐"><span>🌙</span><strong>晚餐</strong><small>待记录</small></button></div></section>
+        <section class="record-actions secondary-actions">
+          <button class="record-action move" data-entry="exercise"><span>🏃</span><div><strong>去运动</strong><small>项目、时长与今天的感受</small></div><b>+</b></button>
+          <button class="record-action scale" data-entry="weight"><span>⚖️</span><div><strong>记录体重</strong><small>每天一点点，看见真实变化</small></div><b>+</b></button>
+        </section>
+        <section class="record-tip"><span>💡</span><p>不必追求完美。今天多记下一件事，就已经是进步。</p></section>
+      </section>
+
+      <section class="page" data-page-panel="album">
+        <section class="page-intro"><p class="eyebrow">PIGGY ALBUM</p><h1>猪猪图鉴</h1><p>完成每日任务，把努力变成可收藏的回忆。</p></section>
+        <section class="album-hero"><span>🐽</span><div><strong id="albumTotal">0 / 96</strong><small>已发现的猪猪</small></div><div class="rarity-legend"><i class="common">普通</i><i class="rare">稀有</i><i class="epic">史诗</i><i class="legendary">传说</i></div></section>
+        <section class="album-card"><div class="album-grid" id="albumGrid"></div></section>
+      </section>
+
+      <section class="page" data-page-panel="profile">
+        <section class="page-intro profile-intro"><p class="eyebrow">MY JOURNEY</p><h1>我的旅程</h1><p>身体会记得你每一次温柔的坚持。</p></section>
+        <section class="profile-overview"><article><span>连续打卡</span><strong id="profileStreak">0</strong><small>天</small></article><article><span>收集猪猪</span><strong id="profilePigs">0</strong><small>只</small></article><article><span>目标差距</span><strong id="profileDistance">--</strong><small>kg</small></article></section>
+        <section class="player-card"><div class="player-avatar">🐷</div><div><span id="profileLevel">Lv.1 新手饲养员</span><strong id="profileXp">0 XP</strong><div><i id="profileLevelBar"></i></div></div><b>🪙 <span id="profileCoins">0</span></b></section>
+        <section class="section-heading compact"><div><p class="eyebrow">WEIGHT JOURNEY</p><h2>体重旅程</h2></div><button class="text-button" id="openWeight">记录体重</button></section>
+        <section class="weight-card">
+          <div class="weight-summary"><div><span>初始</span><strong id="startWeight">--</strong><small>kg</small></div><div class="weight-now"><span>最近</span><strong id="currentWeight">--</strong><small>kg</small></div><div><span>目标</span><strong id="targetWeight">--</strong><small>kg</small></div></div>
+          <div class="chart-wrap"><svg id="weightChart" viewBox="0 0 320 94" role="img" aria-label="体重变化折线图"></svg><p id="chartEmpty">记录体重后，这里会长出你的变化曲线。</p></div>
+        </section>
+        <button class="goal-settings" id="profileSettings"><span>🎯</span><div><strong>减脂目标</strong><small id="profileGoalText">设置初始和目标体重</small></div><b>›</b></button>
+        <section class="section-heading compact"><div><p class="eyebrow">ACHIEVEMENTS</p><h2>成就徽章</h2></div></section><section class="achievement-grid" id="achievementGrid"></section>
+        <section class="section-heading compact"><div><p class="eyebrow">PIGGY SHOP</p><h2>猪猪小铺</h2></div><span class="album-total">用猪猪币解锁</span></section><section class="shop-grid" id="shopGrid"></section>
+        <section class="section-heading compact"><div><p class="eyebrow">DATA & BACKUP</p><h2>数据管理</h2></div></section>
+        <section class="data-card">
+          <div class="data-card-copy"><span>💾</span><div><strong>本地完整备份</strong><small>包含记录、三餐照片和全部游戏进度</small></div></div>
+          <div class="data-actions"><button type="button" id="exportData">导出备份</button><label>导入恢复<input type="file" id="importData" accept="application/json,.json" /></label></div>
+          <p>备份文件包含个人健康记录和照片，请妥善保管。导入时会替换当前设备上的数据。</p>
+        </section>
+      </section>
+    </main>
+
+    <nav class="bottom-nav" aria-label="主导航">
+      <button class="nav-item active" data-page="home"><span>⌂</span><small>首页</small></button>
+      <button class="nav-item" data-page="record"><span>✚</span><small>记录</small></button>
+      <button class="nav-item" data-page="album"><span>♛</span><small>图鉴</small></button>
+      <button class="nav-item" data-page="profile"><span>☺</span><small>我的</small></button>
+    </nav>
+
+    <dialog id="entryDialog" class="entry-dialog">
+      <form method="dialog" id="entryForm">
+        <div class="dialog-head"><div><p class="eyebrow" id="dialogEyebrow">记录</p><h2 id="dialogTitle">记录</h2></div><button type="button" class="icon-button close-button" data-close-dialog="entryDialog" aria-label="关闭">×</button></div>
+        <div id="formFields"></div>
+        <div class="dialog-actions"><button type="button" class="soft-button" data-close-dialog="entryDialog">取消</button><button type="submit" class="primary-button" id="saveEntry" value="default">保存记录</button></div>
+      </form>
+    </dialog>
+
+    <dialog id="settingsDialog" class="entry-dialog">
+      <form method="dialog" id="settingsForm">
+        <div class="dialog-head"><div><p class="eyebrow">MY GOAL</p><h2>设置减脂目标</h2></div><button type="button" class="icon-button close-button" data-close-dialog="settingsDialog" aria-label="关闭">×</button></div>
+        <div class="form-grid"><label>初始体重 (kg)<input required inputmode="decimal" step="0.1" min="20" max="300" type="number" id="settingsStart" placeholder="例如 68.5" /></label><label>目标体重 (kg)<input required inputmode="decimal" step="0.1" min="20" max="300" type="number" id="settingsTarget" placeholder="例如 55" /></label><label>每日运动目标 (分钟)<input required inputmode="numeric" step="5" min="0" max="600" type="number" id="settingsMinutes" value="30" /></label></div>
+        <p class="form-note">完成三餐、运动和体重记录，即可领取一只当天专属猪猪。</p>
+        <div class="dialog-actions"><button type="button" class="soft-button" data-close-dialog="settingsDialog">取消</button><button type="submit" class="primary-button" value="default">保存目标</button></div>
+      </form>
+    </dialog>
+
+    <dialog id="pigDialog" class="entry-dialog pig-dialog">
+      <div class="pig-detail">
+        <button type="button" class="icon-button close-button pig-detail-close" data-close-dialog="pigDialog" aria-label="关闭">×</button>
+        <div class="pig-detail-image"><img id="pigDetailImage" alt="猪猪图片" /></div>
+        <p id="pigDetailRarity">普通</p>
+        <h2 id="pigDetailName">今日猪猪</h2>
+        <strong id="pigDetailDescription"></strong>
+        <p id="pigDetailAnalysis"></p>
+      </div>
+    </dialog>
+
+    <div class="toast" id="toast" role="status"></div>
+    <div class="reward-reveal" id="rewardReveal" hidden><div class="reveal-sparkles">✦　✨　✦</div><div class="reveal-pig" id="revealPig">🐷</div><p id="revealRarity">稀有</p><h2 id="revealName">元气跳跳猪</h2><span id="revealQuote"></span><strong>+50 XP　+50 🪙</strong><button id="closeReveal">收入图鉴</button></div>
+    <script src="./assets/pigs/pig-data.js"></script>
+    <script src="./app.js"></script>
+  </body>
+</html>
