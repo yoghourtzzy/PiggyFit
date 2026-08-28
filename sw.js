@@ -1,4 +1,4 @@
-const CACHE = 'light-piggy-v9';
+const CACHE = 'piggyfit-v1';
 const ASSETS = ['./','./index.html','./base.css','./styles.css','./app.js','./assets/pigs/pig-data.js','./manifest.webmanifest','./icon-192.png','./icon-512.png'];
 self.addEventListener('install', event => {
   self.skipWaiting();

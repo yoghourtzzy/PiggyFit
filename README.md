@@ -1,10 +1,10 @@
-# 轻盈猪猪 · 减脂日记
+# PiggyFit
 
 用每日任务和猪猪奖励，轻松记录你的健康减脂旅程。
 
 ## 部署到 GitHub Pages
 
-1. 在 GitHub 上创建一个新仓库（如 `losefatapp`）
+1. 在 GitHub 上创建一个新仓库（如 `piggyfit`）
 2. 将项目推送到仓库：
 
 ```bash
