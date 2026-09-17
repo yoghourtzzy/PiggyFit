@@ -1,3 +1,11 @@
 .playwright-mcp/
 node_modules/
 .DS_Store
+.zhanlu/
+config/
+.vscode/
+.idea/
+*.log
+.env
+.env.*
+Thumbs.db

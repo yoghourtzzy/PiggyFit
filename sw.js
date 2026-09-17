@@ -1,5 +1,5 @@
-const CACHE = 'piggyfit-v1';
-const ASSETS = ['./','./index.html','./base.css','./styles.css','./app.js','./assets/pigs/pig-data.js','./manifest.webmanifest','./icon-192.png','./icon-512.png'];
+const CACHE = 'piggyfit-v9';
+const ASSETS = ['./','./index.html','./base.css','./styles.css','./app.js','./assets/brand/piggyfit-mark.png','./assets/pigs/pig-data.js','./manifest.webmanifest','./icon-192.png','./icon-512.png'];
 self.addEventListener('install', event => {
   self.skipWaiting();
   event.waitUntil(caches.open(CACHE).then(cache => cache.addAll(ASSETS)));

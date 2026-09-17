@@ -18,7 +18,7 @@
   <body>
     <main class="app-shell">
       <header class="topbar">
-        <div class="brand"><span class="brand-mark">🐷</span><span>PiggyFit</span></div>
+        <div class="brand"><img class="brand-mark" src="./assets/brand/piggyfit-mark.png" alt="" /><span>PiggyFit</span></div>
         <div class="top-actions"><span class="coin-pill">🪙 <b id="coinValue">0</b></span><button class="icon-button" id="settingsButton" aria-label="目标设置">⚙️</button></div>
       </header>
 
@@ -26,13 +26,13 @@
       <section class="hero-card">
         <div class="date-row">
           <button class="date-arrow" id="prevDate" aria-label="前一天">‹</button>
-          <div><p id="dateLabel">今天</p><span id="dayLabel"></span></div>
+          <div class="date-center"><p id="dateLabel">今天</p><span id="dayLabel"></span><small class="date-hint">点日期跳转 · 左右滑动切换</small></div>
           <button class="date-arrow" id="nextDate" aria-label="后一天">›</button>
         </div>
         <div class="hero-grid">
           <div>
             <p class="eyebrow">今日进度</p>
-            <div class="progress-number"><strong id="progressValue">0</strong><span>/ 3</span></div>
+            <div class="progress-number"><strong id="progressValue">0</strong><span id="progressTotal">/ 3</span></div>
             <div class="progress-track"><i id="progressBar"></i></div>
             <p class="progress-hint" id="progressHint">记录一点点，离奖励更近一点。</p>
             <div class="level-line"><span id="levelName">Lv.1 新手饲养员</span><i><b id="levelBar"></b></i><small id="levelXp">0 / 120 XP</small></div>
@@ -53,7 +53,7 @@
       <section class="quest-list" id="questList"></section>
 
       <section class="reward-card" id="rewardCard">
-        <div class="reward-pig" id="rewardPig">🐷</div>
+        <div class="reward-pig" id="rewardPig"><img src="./assets/brand/piggyfit-mark.png" alt="PiggyFit 猪猪图标" /></div>
         <div><p class="eyebrow">DAILY PIGGY</p><h2 id="rewardTitle">完成任务，领取今日猪猪</h2><p id="rewardText">集齐三项小目标，解锁一只专属小猪。</p></div>
         <button class="claim-button" id="claimButton" disabled>领取</button>
       </section>
@@ -62,7 +62,7 @@
 
       <section class="page" data-page-panel="record">
         <section class="page-intro"><p class="eyebrow">LOG YOUR DAY</p><h1>记录今天</h1><p id="recordDate">把每一个小选择记下来。</p></section>
-        <section class="meal-panel"><div class="panel-title"><span>🥗</span><div><strong>今日三餐</strong><small id="mealPanelText">0 / 3 已记录</small></div></div><div class="meal-slots" id="mealSlots"><button data-meal-type="早餐"><span>🌤️</span><strong>早餐</strong><small>待记录</small></button><button data-meal-type="午餐"><span>☀️</span><strong>午餐</strong><small>待记录</small></button><button data-meal-type="晚餐"><span>🌙</span><strong>晚餐</strong><small>待记录</small></button></div></section>
+        <section class="meal-panel"><div class="panel-title"><span>🥗</span><div><strong>今日三餐</strong><small id="mealPanelText">0 / 3 已记录</small></div></div><div class="meal-slots" id="mealSlots"><button data-meal-type="早餐"><span>🌤️</span><strong>早餐</strong><small>待记录</small></button><button data-meal-type="午餐"><span>☀️</span><strong>午餐</strong><small>待记录</small></button><button data-meal-type="晚餐"><span>🌙</span><strong>晚餐</strong><small>待记录</small></button></div><div class="meal-goal-picker" id="mealGoalPicker" hidden><div class="picker-title" id="pickerTitle"></div><div class="picker-options"><button type="button" class="goal-chip skip" data-goal="skip">🚫 没吃</button><button type="button" class="goal-chip light" data-goal="light">🥗 减脂</button><button type="button" class="goal-chip over" data-goal="over">🍔 超标</button></div><button type="button" class="picker-detail" id="pickerDetail">✏️ 添加文字或照片</button></div></section>
         <section class="record-actions secondary-actions">
           <button class="record-action move" data-entry="exercise"><span>🏃</span><div><strong>去运动</strong><small>项目、时长与今天的感受</small></div><b>+</b></button>
           <button class="record-action scale" data-entry="weight"><span>⚖️</span><div><strong>记录体重</strong><small>每天一点点，看见真实变化</small></div><b>+</b></button>
@@ -83,8 +83,11 @@
         <section class="section-heading compact"><div><p class="eyebrow">WEIGHT JOURNEY</p><h2>体重旅程</h2></div><button class="text-button" id="openWeight">记录体重</button></section>
         <section class="weight-card">
           <div class="weight-summary"><div><span>初始</span><strong id="startWeight">--</strong><small>kg</small></div><div class="weight-now"><span>最近</span><strong id="currentWeight">--</strong><small>kg</small></div><div><span>目标</span><strong id="targetWeight">--</strong><small>kg</small></div></div>
-          <div class="chart-wrap"><svg id="weightChart" viewBox="0 0 320 94" role="img" aria-label="体重变化折线图"></svg><p id="chartEmpty">记录体重后，这里会长出你的变化曲线。</p></div>
+          <div class="chart-range" id="chartRange"><button type="button" data-range="12" class="active">近 12 次</button><button type="button" data-range="30">近 30 次</button><button type="button" data-range="0">全部</button></div>
+          <div class="chart-wrap"><p id="chartInfo"></p><svg id="weightChart" viewBox="0 0 320 94" role="img" aria-label="体重变化折线图"></svg><p id="chartEmpty">记录体重后，这里会长出你的变化曲线。</p></div>
         </section>
+        <section class="section-heading compact"><div><p class="eyebrow">MOVE STATS</p><h2>运动统计</h2></div><span class="album-total" id="exerciseTotal"></span></section>
+        <section class="weight-card"><div class="stat-list" id="exerciseStats"></div><p class="form-note" id="exerciseStatsEmpty">记录运动后，这里会按项目汇总时长。</p></section>
         <button class="goal-settings" id="profileSettings"><span>🎯</span><div><strong>减脂目标</strong><small id="profileGoalText">设置初始和目标体重</small></div><b>›</b></button>
         <section class="section-heading compact"><div><p class="eyebrow">ACHIEVEMENTS</p><h2>成就徽章</h2></div></section><section class="achievement-grid" id="achievementGrid"></section>
         <section class="section-heading compact"><div><p class="eyebrow">PIGGY SHOP</p><h2>猪猪小铺</h2></div><span class="album-total">用猪猪币解锁</span></section><section class="shop-grid" id="shopGrid"></section>
@@ -117,6 +120,14 @@
         <div class="dialog-head"><div><p class="eyebrow">MY GOAL</p><h2>设置减脂目标</h2></div><button type="button" class="icon-button close-button" data-close-dialog="settingsDialog" aria-label="关闭">×</button></div>
         <div class="form-grid"><label>初始体重 (kg)<input required inputmode="decimal" step="0.1" min="20" max="300" type="number" id="settingsStart" placeholder="例如 68.5" /></label><label>目标体重 (kg)<input required inputmode="decimal" step="0.1" min="20" max="300" type="number" id="settingsTarget" placeholder="例如 55" /></label><label>每日运动目标 (分钟)<input required inputmode="numeric" step="5" min="0" max="600" type="number" id="settingsMinutes" value="30" /></label></div>
         <p class="form-note">完成三餐、运动和体重记录，即可领取一只当天专属猪猪。</p>
+        <div class="custom-tasks-section">
+          <div class="section-divider"></div>
+          <p class="eyebrow">CUSTOM QUEST</p>
+          <h3>自定义打卡任务</h3>
+          <div id="customTaskList" class="custom-task-list"></div>
+          <div class="icon-picker" id="iconPicker"></div>
+          <div class="custom-task-add"><input type="text" id="newTaskName" placeholder="任务名称（如：喝水 8 杯）" maxlength="20" /><button type="button" id="addCustomTask" class="soft-button">添加</button></div>
+        </div>
         <div class="dialog-actions"><button type="button" class="soft-button" data-close-dialog="settingsDialog">取消</button><button type="submit" class="primary-button" value="default">保存目标</button></div>
       </form>
     </dialog>
@@ -129,6 +140,16 @@
         <h2 id="pigDetailName">今日猪猪</h2>
         <strong id="pigDetailDescription"></strong>
         <p id="pigDetailAnalysis"></p>
+      </div>
+    </dialog>
+
+    <dialog id="calendarDialog" class="entry-dialog calendar-dialog">
+      <div class="calendar-body">
+        <div class="dialog-head"><div><p class="eyebrow">JUMP TO DATE</p><h2>选择日期</h2></div><button type="button" class="icon-button close-button" data-close-dialog="calendarDialog" aria-label="关闭">×</button></div>
+        <div class="cal-head"><button type="button" id="calPrev" aria-label="上个月">‹</button><strong id="calTitle"></strong><button type="button" id="calNext" aria-label="下个月">›</button></div>
+        <div class="cal-week"><i>日</i><i>一</i><i>二</i><i>三</i><i>四</i><i>五</i><i>六</i></div>
+        <div class="cal-grid" id="calGrid"></div>
+        <div class="cal-foot"><button type="button" class="soft-button" id="calToday">回到今天</button></div>
       </div>
     </dialog>
 
