@@ -1,4 +1,4 @@
-const CACHE = 'piggyfit-v9';
+const CACHE = 'piggyfit-v10';
 const ASSETS = ['./','./index.html','./base.css','./styles.css','./app.js','./assets/brand/piggyfit-mark.png','./assets/pigs/pig-data.js','./manifest.webmanifest','./icon-192.png','./icon-512.png'];
 self.addEventListener('install', event => {
   self.skipWaiting();
