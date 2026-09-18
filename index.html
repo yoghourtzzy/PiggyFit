@@ -62,7 +62,7 @@
 
       <section class="page" data-page-panel="record">
         <section class="page-intro"><p class="eyebrow">LOG YOUR DAY</p><h1>记录今天</h1><p id="recordDate">把每一个小选择记下来。</p></section>
-        <section class="meal-panel"><div class="panel-title"><span>🥗</span><div><strong>今日三餐</strong><small id="mealPanelText">0 / 3 已记录</small></div></div><div class="meal-slots" id="mealSlots"><button data-meal-type="早餐"><span>🌤️</span><strong>早餐</strong><small>待记录</small></button><button data-meal-type="午餐"><span>☀️</span><strong>午餐</strong><small>待记录</small></button><button data-meal-type="晚餐"><span>🌙</span><strong>晚餐</strong><small>待记录</small></button></div><div class="meal-goal-picker" id="mealGoalPicker" hidden><div class="picker-title" id="pickerTitle"></div><div class="picker-options"><button type="button" class="goal-chip skip" data-goal="skip">🚫 没吃</button><button type="button" class="goal-chip light" data-goal="light">🥗 减脂</button><button type="button" class="goal-chip over" data-goal="over">🍔 超标</button></div><button type="button" class="picker-detail" id="pickerDetail">✏️ 添加文字或照片</button></div></section>
+        <section class="meal-panel"><div class="panel-title"><span>🥗</span><div><strong>今日三餐</strong><small id="mealPanelText">0 / 3 已记录</small></div></div><div class="meal-slots" id="mealSlots"><button data-meal-type="早餐"><span><img src="assets/meals/breakfast.png" alt="早餐"></span><strong>早餐</strong><small>待记录</small></button><button data-meal-type="午餐"><span><img src="assets/meals/lunch.png" alt="午餐"></span><strong>午餐</strong><small>待记录</small></button><button data-meal-type="晚餐"><span><img src="assets/meals/dinner.png" alt="晚餐"></span><strong>晚餐</strong><small>待记录</small></button></div><div class="meal-goal-picker" id="mealGoalPicker" hidden><div class="picker-title" id="pickerTitle"></div><div class="picker-options"><button type="button" class="goal-chip skip" data-goal="skip">🚫 没吃</button><button type="button" class="goal-chip light" data-goal="light">🥗 减脂</button><button type="button" class="goal-chip over" data-goal="over">🍔 超标</button></div><button type="button" class="picker-detail" id="pickerDetail">✏️ 添加文字或照片</button></div></section>
         <section class="record-actions secondary-actions">
           <button class="record-action move" data-entry="exercise"><span>🏃</span><div><strong>去运动</strong><small>项目、时长与今天的感受</small></div><b>+</b></button>
           <button class="record-action scale" data-entry="weight"><span>⚖️</span><div><strong>记录体重</strong><small>每天一点点，看见真实变化</small></div><b>+</b></button>
@@ -79,7 +79,7 @@
       <section class="page" data-page-panel="profile">
         <section class="page-intro profile-intro"><p class="eyebrow">MY JOURNEY</p><h1>我的旅程</h1><p>身体会记得你每一次温柔的坚持。</p></section>
         <section class="profile-overview"><article><span>连续打卡</span><strong id="profileStreak">0</strong><small>天</small></article><article><span>收集猪猪</span><strong id="profilePigs">0</strong><small>只</small></article><article><span>目标差距</span><strong id="profileDistance">--</strong><small>kg</small></article></section>
-        <section class="player-card"><div class="player-avatar">🐷</div><div><span id="profileLevel">Lv.1 新手饲养员</span><strong id="profileXp">0 XP</strong><div><i id="profileLevelBar"></i></div></div><b>🪙 <span id="profileCoins">0</span></b></section>
+        <section class="player-card"><div class="player-avatar"><img id="profileBadge" src="./assets/levels/lv01.png" alt="PiggyFit 等级徽记"></div><div><span id="profileLevel">Lv.1 新手饲养员</span><strong id="profileXp">0 XP</strong><div><i id="profileLevelBar"></i></div></div><b>🪙 <span id="profileCoins">0</span></b></section>
         <section class="section-heading compact"><div><p class="eyebrow">WEIGHT JOURNEY</p><h2>体重旅程</h2></div><button class="text-button" id="openWeight">记录体重</button></section>
         <section class="weight-card">
           <div class="weight-summary"><div><span>初始</span><strong id="startWeight">--</strong><small>kg</small></div><div class="weight-now"><span>最近</span><strong id="currentWeight">--</strong><small>kg</small></div><div><span>目标</span><strong id="targetWeight">--</strong><small>kg</small></div></div>
@@ -88,12 +88,12 @@
         </section>
         <section class="section-heading compact"><div><p class="eyebrow">MOVE STATS</p><h2>运动统计</h2></div><span class="album-total" id="exerciseTotal"></span></section>
         <section class="weight-card"><div class="stat-list" id="exerciseStats"></div><p class="form-note" id="exerciseStatsEmpty">记录运动后，这里会按项目汇总时长。</p></section>
-        <button class="goal-settings" id="profileSettings"><span>🎯</span><div><strong>减脂目标</strong><small id="profileGoalText">设置初始和目标体重</small></div><b>›</b></button>
+        <button class="goal-settings" id="profileSettings"><span><img src="assets/goal-scale.png" alt="减脂目标"></span><div><strong>减脂目标</strong><small id="profileGoalText">设置初始和目标体重</small></div><b>›</b></button>
         <section class="section-heading compact"><div><p class="eyebrow">ACHIEVEMENTS</p><h2>成就徽章</h2></div></section><section class="achievement-grid" id="achievementGrid"></section>
         <section class="section-heading compact"><div><p class="eyebrow">PIGGY SHOP</p><h2>猪猪小铺</h2></div><span class="album-total">用猪猪币解锁</span></section><section class="shop-grid" id="shopGrid"></section>
         <section class="section-heading compact"><div><p class="eyebrow">DATA & BACKUP</p><h2>数据管理</h2></div></section>
         <section class="data-card">
-          <div class="data-card-copy"><span>💾</span><div><strong>本地完整备份</strong><small>包含记录、三餐照片和全部游戏进度</small></div></div>
+          <div class="data-card-copy"><span><img src="assets/backup-pig.png" alt="本地完整备份"></span><div><strong>本地完整备份</strong><small>包含记录、三餐照片和全部游戏进度</small></div></div>
           <div class="data-actions"><button type="button" id="exportData">导出备份</button><label>导入恢复<input type="file" id="importData" accept="application/json,.json" /></label></div>
           <p>备份文件包含个人健康记录和照片，请妥善保管。导入时会替换当前设备上的数据。</p>
         </section>
